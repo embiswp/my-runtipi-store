@@ -1,0 +1,17 @@
+services:
+  calibre-web-automated:
+    image: 'crocodilestick/calibre-web-automated:latest'
+    container_name: 'calibre-web-automated'
+    restart: unless-stopped
+    volumes:
+      - '${APP_DATA_DIR}/data/config:/config'
+      - '${APP_DATA_DIR}/data/ingest:/cwa-book-ingest'
+    environment:
+      - 'PUID=1000'
+      - 'PGID=1000'
+      - 'TZ=${TZ}'
+    x-runtipi:
+      internal_port: 8083
+      is_main: true
+x-runtipi:
+  schema_version: 2

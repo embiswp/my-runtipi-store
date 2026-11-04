@@ -5,7 +5,7 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8184,
-  "tipi_version": 20,
+  "tipi_version": 1,
   "version": "4.0.8",
   "id": "calibre-web-automated",
   "categories": ["books"],
@@ -17,5 +17,5 @@
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1691943801422,
   "updated_at": 1792436737966,
-  "min_tipi_version": "1"
+  "min_tipi_version": "v4.5.0"
 }

@@ -1,0 +1,27 @@
+services:
+  freshrss-oidc:
+    image: freshrss/freshrss:1.30.4   # Debian-based default image; check the tag exists on Docker Hub
+    container_name: freshrss-oidc
+    restart: unless-stopped
+    volumes:
+      - ${APP_DATA_DIR}/data:/var/www/FreshRSS/data
+      - ${APP_DATA_DIR}/extensions:/var/www/FreshRSS/extensions
+      # - ${APP_DATA_DIR}/data/freshrss:/config
+    environment:
+      TZ: ${TZ}
+      CRON_MIN: "13,43"
+      TRUSTED_PROXY: "172.16.0.0/12 192.168.0.0/16"
+      OIDC_ENABLED: "1"
+      OIDC_PROVIDER_METADATA_URL: https://accounts.google.com/.well-known/openid-configuration
+      OIDC_CLIENT_ID: ${FRESHRSS_OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${FRESHRSS_OIDC_CLIENT_SECRET}
+      OIDC_CLIENT_CRYPTO_KEY: ${FRESHRSS_OIDC_CRYPTO_KEY}
+      OIDC_X_FORWARDED_HEADERS: X-Forwarded-Port X-Forwarded-Proto X-Forwarded-Host
+      OIDC_SCOPES: openid email profile
+      OIDC_REMOTE_USER_CLAIM: email
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+
+x-runtipi:
+  schema_version: 2

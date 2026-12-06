@@ -1,0 +1,21 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "TubeHaus",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8190,
+  "id": "tubehaus",
+  "tipi_version": 1,
+  "version": "2.7.0",
+  "categories": ["media"],
+  "description": "TubeHaus is a private YouTube client: no Google account, no ads, no tracking. On first start, open the app and enter the 6-digit setup code shown in the logs of the tubehaus-server container, then choose how it will be used (just me, family, anyone, no sign-in). Pick \"just me\" or \"family\" if the app is exposed to the internet.",
+  "short_desc": "Private, self-hosted YouTube client with its own accounts",
+  "author": "https://github.com/biolend83",
+  "source": "https://github.com/biolend83/tubehaus",
+  "form_fields": [],
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1796578547319,
+  "updated_at": 1796578547319,
+  "min_tipi_version": "v4.5.0"
+}

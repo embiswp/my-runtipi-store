@@ -1,0 +1,46 @@
+services:
+  tubehaus:
+    image: ghcr.io/biolend83/tubehaus-web:2.7.0
+    container_name: tubehaus
+    restart: unless-stopped
+    environment:
+      - TUBEHAUS_SITE=:8080
+      - TUBEHAUS_AUTH=accounts
+      - TUBEHAUS_SERVER=tubehaus-server:3010
+    depends_on:
+      - tubehaus-server
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+  tubehaus-server:
+    image: ghcr.io/biolend83/tubehaus:2.7.0
+    container_name: tubehaus-server
+    restart: unless-stopped
+    init: true
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - TZ=${TZ}
+      - HT_PUBLIC_URL=${APP_PROTOCOL}://${APP_DOMAIN}
+      - TUBEHAUS_AUTH=accounts
+    volumes:
+      - ${APP_DATA_DIR}/data/tubehaus:/data
+      - ${APP_DATA_DIR}/data/warp:/var/lib/cloudflare-warp
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3010/api/p/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  tubehaus-bgutil:
+    image: brainicism/bgutil-ytdlp-pot-provider:2.0.2
+    container_name: tubehaus-bgutil
+    restart: unless-stopped
+    network_mode: service:tubehaus-server
+    depends_on:
+      - tubehaus-server
+
+x-runtipi:
+  schema_version: 2

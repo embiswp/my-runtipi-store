@@ -5,8 +5,8 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8184,
-  "tipi_version": 1,
-  "version": "4.0.8",
+  "tipi_version": 2,
+  "version": "5.0.0",
   "id": "calibre-web-automated",
   "categories": ["books"],
   "description": "On the initial setup screen, enter /calibre as your calibre library location, check box Separate Book Files from Library, then enter /books. \n Default admin login: Username: admin Password: admin123",
@@ -16,6 +16,6 @@
   "form_fields": [],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1691943801422,
-  "updated_at": 1792436737966,
+  "updated_at": 1798728321416,
   "min_tipi_version": "v4.5.0"
 }
